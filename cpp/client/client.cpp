@@ -39,9 +39,12 @@ int runClient() {
         return 1;
     }
 
-    const auto status = header.back();
+    auto status = header.back();
     if (status != 0) {
-        const std::string message(responsePayload.begin(), responsePayload.end());
+        std::string message;
+        for (std::size_t i = 0; i < responsePayload.size(); ++i) {
+            message += responsePayload[i];
+        }
         std::cerr << "Ошибка сервера (код " << static_cast<int>(status) << "): " << message << "\n";
         return 1;
     }
@@ -51,7 +54,7 @@ int runClient() {
         return 1;
     }
 
-    const auto result = readUint16(responsePayload, 0);
+    auto result = readUint16(responsePayload, 0);
     std::cout << result << "\n";
     return 0;
 }

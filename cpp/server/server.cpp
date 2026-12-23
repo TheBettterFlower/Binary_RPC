@@ -10,24 +10,24 @@ Response handleRequest(const Request& request) {
     switch (request.methodId) {
         case 1: {
             try {
-                const User user = deserialize(request.payload);
+                User user = deserialize(request.payload);
                 return makeResponse(0, serialize(user));
             } catch (const std::invalid_argument& error) {
-                const std::string message = error.what();
+                std::string message = error.what();
                 return makeResponse(2, {message.begin(), message.end()});
             }
         }
         case 2: {
             if (request.payload.size() != 4) {
-                const std::string message = "Add expects two uint16 values";
+                std::string message = "Add expects two uint16 values";
                 return makeResponse(2, {message.begin(), message.end()});
             }
 
-            const auto a = readUint16(request.payload, 0);
-            const auto b = readUint16(request.payload, 2);
-            const std::uint32_t sum = static_cast<std::uint32_t>(a) + b;
+            auto a = readUint16(request.payload, 0);
+            auto b = readUint16(request.payload, 2);
+            std::uint32_t sum = static_cast<std::uint32_t>(a) + b;
             if (sum > 65535) {
-                const std::string message = "Sum exceeds 65535";
+                std::string message = "Sum exceeds 65535";
                 return makeResponse(3, {message.begin(), message.end()});
             }
 
@@ -36,7 +36,7 @@ Response handleRequest(const Request& request) {
             return makeResponse(0, payload);
         }
         default: {
-            const std::string message = "Unknown method";
+            std::string message = "Unknown method";
             return makeResponse(1, {message.begin(), message.end()});
         }
     }
