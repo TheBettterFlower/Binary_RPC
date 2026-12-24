@@ -30,7 +30,4 @@ Request makeRequest(std::uint8_t methodId, const std::vector<std::uint8_t>& payl
 Response makeResponse(std::uint8_t status, const std::vector<std::uint8_t>& payload);
 
 std::vector<std::uint8_t> serializeRequest(const Request& request);
-Request deserializeRequest(const std::vector<std::uint8_t>& data);
-
 std::vector<std::uint8_t> serializeResponse(const Response& response);
-Response deserializeResponse(const std::vector<std::uint8_t>& data);

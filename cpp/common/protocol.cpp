@@ -67,21 +67,6 @@ std::vector<std::uint8_t> serializeRequest(const Request& request) {
     return result;
 }
 
-Request deserializeRequest(const std::vector<std::uint8_t>& data) {
-    if (data.size() < 3) {
-        throw std::invalid_argument("Incomplete request header");
-    }
-    std::size_t size = static_cast<std::size_t>(readUint16(data, 0));
-    if (data.size() != 3 + size) {
-        throw std::invalid_argument("Invalid payload length");
-    }
-
-    Request request;
-    request.methodId = data[2];
-    request.payload.assign(data.begin() + 3, data.end());
-    return request;
-}
-
 std::vector<std::uint8_t> serializeResponse(const Response& response) {
     std::size_t size = response.payload.size();
     if (size > 65535) {
@@ -94,19 +79,4 @@ std::vector<std::uint8_t> serializeResponse(const Response& response) {
     result.push_back(response.status);
     result.insert(result.end(), response.payload.begin(), response.payload.end());
     return result;
-}
-
-Response deserializeResponse(const std::vector<std::uint8_t>& data) {
-    if (data.size() < 3) {
-        throw std::invalid_argument("Incomplete response header");
-    }
-    std::size_t size = readUint16(data, 0);
-    if (data.size() != 3 + size) {
-        throw std::invalid_argument("Invalid payload length");
-    }
-
-    Response response;
-    response.status = data[2];
-    response.payload.assign(data.begin() + 3, data.end());
-    return response;
 }

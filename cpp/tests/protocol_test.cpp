@@ -40,10 +40,6 @@ TEST(Protocol, Request) {
     auto data = serializeRequest(request);
     std::vector<std::uint8_t> expected = {0, 4, 2, 1, 44, 1, 244};
     EXPECT_EQ(data, expected);
-
-    auto result = deserializeRequest(data);
-    EXPECT_EQ(result.methodId, 2);
-    EXPECT_EQ(result.payload, request.payload);
 }
 
 TEST(Protocol, Response) {
@@ -51,10 +47,6 @@ TEST(Protocol, Response) {
     auto data = serializeResponse(response);
     std::vector<std::uint8_t> expected = {0, 2, 0, 3, 32};
     EXPECT_EQ(data, expected);
-
-    auto result = deserializeResponse(data);
-    EXPECT_EQ(result.status, 0);
-    EXPECT_EQ(result.payload, response.payload);
 }
 
 TEST(Server, Add) {
