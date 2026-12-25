@@ -19,8 +19,8 @@ int runClient() {
     writeUint16(payload, 300);
     writeUint16(payload, 500);
     Request addRequest = makeRequest(2, payload);
-    auto addBytes = serializeRequest(addRequest);
-    auto sent = client.write_n(addBytes.data(), addBytes.size());
+    std::vector<std::uint8_t> addBytes = serializeRequest(addRequest);
+    ssize_t sent = client.write_n(addBytes.data(), addBytes.size());
     if (sent != static_cast<ssize_t>(addBytes.size())) {
         std::cerr << "Не удалось отправить запрос полностью\n";
         return 1;
@@ -32,14 +32,14 @@ int runClient() {
         return 1;
     }
 
-    auto len = readUint16(header, 0);
+    std::uint16_t len = readUint16(header, 0);
     std::vector<std::uint8_t> responsePayload(len);
     if (client.read_n(responsePayload.data(), len) != len) {
         std::cerr << "Не удалось прочитать тело ответа\n";
         return 1;
     }
 
-    auto status = header.back();
+    std::uint8_t status = header.back();
     if (status != 0) {
         std::string message;
         for (std::size_t i = 0; i < responsePayload.size(); ++i) {
@@ -54,7 +54,7 @@ int runClient() {
         return 1;
     }
 
-    auto result = readUint16(responsePayload, 0);
+    std::uint16_t result = readUint16(responsePayload, 0);
     std::cout << result << "\n";
     return 0;
 }

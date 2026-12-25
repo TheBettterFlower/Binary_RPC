@@ -23,8 +23,8 @@ Response handleRequest(const Request& request) {
                 return makeResponse(2, {message.begin(), message.end()});
             }
 
-            auto a = readUint16(request.payload, 0);
-            auto b = readUint16(request.payload, 2);
+            std::uint16_t a = readUint16(request.payload, 0);
+            std::uint16_t b = readUint16(request.payload, 2);
             std::uint32_t sum = static_cast<std::uint32_t>(a) + b;
             if (sum > 65535) {
                 std::string message = "Sum exceeds 65535";
@@ -53,7 +53,7 @@ int runServer() {
     std::cout << "Сервер слушает " << address << std::endl;
 
     while (true) {
-        auto client = server.accept();
+        sockpp::tcp_socket client = server.accept();
         if (!client) {
             if (server.last_error() == EINTR) {
                 continue;
@@ -68,16 +68,16 @@ int runServer() {
             continue;
         }
 
-        auto len = readUint16(header, 0);
+        std::uint16_t len = readUint16(header, 0);
         std::vector<std::uint8_t> payload(len);
         if (client.read_n(payload.data(), len) != len) {
             continue;
         }
 
-        auto req = makeRequest(header.back(), payload);
-        auto resp = handleRequest(req);
-        auto serResp = serializeResponse(resp);
-        auto sent = client.write_n(serResp.data(), serResp.size());
+        Request req = makeRequest(header.back(), payload);
+        Response resp = handleRequest(req);
+        std::vector<std::uint8_t> serResp = serializeResponse(resp);
+        ssize_t sent = client.write_n(serResp.data(), serResp.size());
         if (sent != static_cast<ssize_t>(serResp.size())) {
             std::cerr << "Не удалось отправить ответ полностью\n";
         }
