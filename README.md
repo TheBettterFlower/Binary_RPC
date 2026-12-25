@@ -1,4 +1,4 @@
-# Запуск MiniRPC
+# Запуск BinaryRPC
 
 Нужны компилятор C++17, Make, CMake 3.16+ и GoogleTest.
 На macOS установите CMake и GoogleTest через Homebrew.
